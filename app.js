@@ -19,23 +19,24 @@ $('#count').textContent=tally.pista+' tratti · '+tally.impianto+' impianti · '
 map.addSource('ski',{type:'geojson',data});window.les2alpesGeojson=data;window.dispatchEvent(new Event('les2alpes-data-ready'));
 map.addLayer({id:'pista',type:'line',source:'ski',filter:['==',['get','categoria'],'pista'],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['case',['==',['get','stato_live'],'closed'],'#9299a2',colors],'line-width':['interpolate',['linear'],['zoom'],10,2.5,14,5,17,9],'line-opacity':.95}});
 map.addLayer({id:'impianto',type:'line',source:'ski',filter:['==',['get','categoria'],'impianto'],paint:{'line-color':['case',['==',['get','stato_live'],'closed'],'#9299a2','#7a2b96'],'line-width':['interpolate',['linear'],['zoom'],10,2,15,4],'line-dasharray':[2,1.4]}});
-// Direzione secondo la convenzione di mappatura OSM: downhill verso valle, aerialway verso monte.
-// Le frecce sono indicative e non certificano la direzione operativa del giorno.
-const arrows=(id,category,color,filter)=>map.addLayer({
- id,type:'symbol',source:'ski',filter,
- minzoom:13.2,
- layout:{'symbol-placement':'line','symbol-spacing':125,'text-field':'➤',
- 'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],13.2,13,16,19],
- 'text-rotation-alignment':'map','text-keep-upright':false,'text-allow-overlap':false,'text-ignore-placement':false},
- paint:{'text-color':color,'text-halo-color':'#ffffff','text-halo-width':2.2,'text-opacity':0.95}
-});
-arrows('pista-direzione','pista','#163e55',['==',['get','categoria'],'pista']);
-arrows('impianto-direzione','impianto','#75299a',['all',['==',['get','categoria'],'impianto'],['!=',['get','bidirezionale'],true]]);
-map.addLayer({id:'impianto-bidirezionale',type:'symbol',source:'ski',
- filter:['all',['==',['get','categoria'],'impianto'],['==',['get','bidirezionale'],true]],minzoom:13.2,
- layout:{'symbol-placement':'line','symbol-spacing':170,'text-field':'↔','text-font':['Noto Sans Regular'],
- 'text-size':18,'text-rotation-alignment':'map','text-keep-upright':false},
- paint:{'text-color':'#75299a','text-halo-color':'#fff','text-halo-width':2.2}});
+// Icone SVG registrate come immagini MapLibre: non dipendono dai glifi del font.
+async function registerDirectionIcons(){
+ const defs=[['arrow-piste','#123f5d',false],['arrow-lift','#7b279d',false],['arrow-both','#7b279d',true]];
+ await Promise.all(defs.map(async ([name,color,both])=>{
+  const paths=both?'<path d="M5 16 L15 6 L11 6 M15 6 L15 10 M27 16 L17 26 L21 26 M17 26 L17 22"/>':'<path d="M5 16 H27 M19 8 L27 16 L19 24"/>';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${paths}</g><g fill="none" stroke="${color}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`;
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  await img.decode();if(!map.hasImage(name))map.addImage(name,img,{pixelRatio:1});
+ }));
+}
+await registerDirectionIcons();
+const directionLayer=(id,filter,icon)=>map.addLayer({id,type:'symbol',source:'ski',filter,minzoom:11.5,
+ layout:{'symbol-placement':'line','symbol-spacing':90,'icon-image':icon,'icon-size':['interpolate',['linear'],['zoom'],11.5,.48,15,.72],
+ 'icon-rotation-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true,'icon-ignore-placement':true},
+ paint:{'icon-opacity':.98}});
+directionLayer('pista-direzione',['==',['get','categoria'],'pista'],'arrow-piste');
+directionLayer('impianto-direzione',['all',['==',['get','categoria'],'impianto'],['!=',['get','bidirezionale'],true]],'arrow-lift');
+directionLayer('impianto-bidirezionale',['all',['==',['get','categoria'],'impianto'],['==',['get','bidirezionale'],true]],'arrow-both');
 map.addLayer({id:'rifugio',type:'circle',layout:{visibility:'none'},source:'ski',filter:['==',['get','categoria'],'rifugio'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,5,15,9],'circle-color':'#f2a21b','circle-stroke-width':2,'circle-stroke-color':'#fff'}});
 map.addLayer({id:'pista-label',type:'symbol',source:'ski',filter:named('pista'),minzoom:12.5,layout:{'symbol-placement':'line','symbol-spacing':340,'text-field':['get','nome'],'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],12.5,10,15,13,17,15],'text-max-angle':35,'text-rotation-alignment':'map','text-keep-upright':true,'text-padding':8},paint:{'text-color':'#172b39','text-halo-color':'#ffffff','text-halo-width':2.2}});
 map.addLayer({id:'impianto-label',type:'symbol',source:'ski',filter:named('impianto'),minzoom:12.3,layout:{'symbol-placement':'line','symbol-spacing':420,'text-field':['get','nome'],'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],12.3,10,15,12,17,14],'text-max-angle':40,'text-rotation-alignment':'map','text-keep-upright':true,'text-padding':8},paint:{'text-color':'#5d1779','text-halo-color':'#fff','text-halo-width':2.3}});

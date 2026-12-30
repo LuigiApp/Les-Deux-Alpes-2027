@@ -20,5 +20,5 @@ Questa versione **non** attribuisce stati in tempo reale alle singole piste: OSM
 ## Crediti
 Dati geografici © OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/copyright . Ogni redistribuzione modificata deve rispettare la licenza ODbL. Previsioni © Open-Meteo (CC BY 4.0).
 
-## v2.0.3 — direzioni
+## v2.0.4 — direzioni
 Frecce sulle piste (verso valle) e sugli impianti (verso monte), secondo le convenzioni OpenStreetMap sulla direzione delle way. Visualizzate da zoom 13.2. Impianti bidirezionali soltanto con tag oneway=no. La mappa ufficiale 2027 è stata usata come riferimento generale: non è stata effettuata una validazione altimetrica puntuale di ciascuna way. Le frecce sono indicative, non indicazioni di sicurezza o apertura.
