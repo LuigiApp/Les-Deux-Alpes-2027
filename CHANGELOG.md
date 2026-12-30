@@ -11,8 +11,3 @@
 - I dati OSM non certificano aperture/chiusure e possono essere incompleti.
 - Il caricamento iniziale richiede rete e disponibilità dei server Overpass; cartografia base online.
 - Nessuno stato live è attribuito arbitrariamente ai singoli tracciati.
-
-### 2.0.8 - GeoJSON statico
-- Sostituito Overpass con les2alpes-completo.geojson in bundle e cache service worker v208.
-- Mantenuti mappa, pulsanti, GPS, meteo, webcam, PWA.
-- Direzioni non visualizzate, stato aperture non certificato.

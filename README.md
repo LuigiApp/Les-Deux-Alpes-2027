@@ -19,6 +19,3 @@ Questa versione **non** attribuisce stati in tempo reale alle singole piste: OSM
 
 ## Crediti
 Dati geografici © OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/copyright . Ogni redistribuzione modificata deve rispettare la licenza ODbL. Previsioni © Open-Meteo (CC BY 4.0).
-
-## Versione 2.0.8 - dataset statico
-Piste e impianti letti da les2alpes-completo.geojson (OpenSkiData, OSM), incluso nella PWA. Nessuna chiamata Overpass. 223 geometrie piste, 41 impianti. Non include rifugi nel dataset. Non sono presenti frecce direzionali. La geometria non e certificata come rappresentazione ufficiale delle piste 2027. La cartografia di base e meteo richiedono connessione.
