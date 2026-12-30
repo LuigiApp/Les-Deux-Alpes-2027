@@ -20,5 +20,5 @@ Questa versione **non** attribuisce stati in tempo reale alle singole piste: OSM
 ## Crediti
 Dati geografici © OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/copyright . Ogni redistribuzione modificata deve rispettare la licenza ODbL. Previsioni © Open-Meteo (CC BY 4.0).
 
-## v2.0.5 — direzioni
-Frecce sulle piste (verso valle) e sugli impianti (verso monte), secondo le convenzioni OpenStreetMap sulla direzione delle way. Visualizzate da zoom 13.2. Impianti bidirezionali soltanto con tag oneway=no. La mappa ufficiale 2027 è stata usata come riferimento generale: non è stata effettuata una validazione altimetrica puntuale di ciascuna way. Le frecce sono indicative, non indicazioni di sicurezza o apertura.
+## v2.0.6 anteprima — selezione conservativa piste
+Questa anteprima mostra solo tracciati OSM downhill il cui nome corrisponde esattamente a un elenco conservativo ricavato dai nomi leggibili sulla mappa invernale 2027 fornita e da elenchi di piste del comprensorio. Non e una digitalizzazione georeferenziata della mappa ufficiale: geometrie e classificazioni restano OSM. Le piste con nomi mancanti o varianti non riconosciute sono nascoste anche se reali. Non ci sono frecce direzionali, perche la direzione non e stata validata per singolo tracciato. Gli impianti restano OSM.

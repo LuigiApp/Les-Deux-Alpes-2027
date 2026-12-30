@@ -12,16 +12,6 @@
 - Il caricamento iniziale richiede rete e disponibilità dei server Overpass; cartografia base online.
 - Nessuno stato live è attribuito arbitrariamente ai singoli tracciati.
 
-### 2.0.5 — frecce direzionali (30 dicembre 2026)
-- Frecce per piste e impianti dal livello zoom 13.2, seguendo le convenzioni OSM sull’orientamento delle way.
-- Impianti con oneway=no indicati come bidirezionali.
-- Visibilità sincronizzata con i pulsanti piste e impianti.
-- Direzioni indicative, non verifica operativa né dato altimetrico puntuale.
-
-### 2.0.5 — correzione visibilità frecce
-- Sostituiti glifi font con icone SVG registrate in MapLibre.
-- Frecce visibili da zoom 11.5 e collisioni disattivate per le icone.
-
-### 2.0.5 — frecce geometriche
-- Frecce come segmenti GeoJSON disegnati con layer line, senza dipendenze da font o immagini SVG.
-- Visibili da zoom 12; distanza circa 280 metri tra frecce.
+### 2.0.6 — anteprima piste selezionate
+- Filtro per nomi di piste presenti nella cartografia ufficiale / elenchi comprensorio; esclusi tracciati senza nome e nomi non riconosciuti.
+- Geometrie OSM non alterate; nessuna freccia non verificata.
