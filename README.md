@@ -20,5 +20,5 @@ Questa versione **non** attribuisce stati in tempo reale alle singole piste: OSM
 ## Crediti
 Dati geografici © OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/copyright . Ogni redistribuzione modificata deve rispettare la licenza ODbL. Previsioni © Open-Meteo (CC BY 4.0).
 
-## v2.0.6 anteprima — selezione conservativa piste
-Questa anteprima mostra solo tracciati OSM downhill il cui nome corrisponde esattamente a un elenco conservativo ricavato dai nomi leggibili sulla mappa invernale 2027 fornita e da elenchi di piste del comprensorio. Non e una digitalizzazione georeferenziata della mappa ufficiale: geometrie e classificazioni restano OSM. Le piste con nomi mancanti o varianti non riconosciute sono nascoste anche se reali. Non ci sono frecce direzionali, perche la direzione non e stata validata per singolo tracciato. Gli impianti restano OSM.
+## Versione 2.0.8 - dataset statico
+Piste e impianti letti da les2alpes-completo.geojson (OpenSkiData, OSM), incluso nella PWA. Nessuna chiamata Overpass. 223 geometrie piste, 41 impianti. Non include rifugi nel dataset. Non sono presenti frecce direzionali. La geometria non e certificata come rappresentazione ufficiale delle piste 2027. La cartografia di base e meteo richiedono connessione.

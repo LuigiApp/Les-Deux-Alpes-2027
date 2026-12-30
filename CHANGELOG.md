@@ -12,6 +12,7 @@
 - Il caricamento iniziale richiede rete e disponibilità dei server Overpass; cartografia base online.
 - Nessuno stato live è attribuito arbitrariamente ai singoli tracciati.
 
-### 2.0.6 — anteprima piste selezionate
-- Filtro per nomi di piste presenti nella cartografia ufficiale / elenchi comprensorio; esclusi tracciati senza nome e nomi non riconosciuti.
-- Geometrie OSM non alterate; nessuna freccia non verificata.
+### 2.0.8 - GeoJSON statico
+- Sostituito Overpass con les2alpes-completo.geojson in bundle e cache service worker v208.
+- Mantenuti mappa, pulsanti, GPS, meteo, webcam, PWA.
+- Direzioni non visualizzate, stato aperture non certificato.
