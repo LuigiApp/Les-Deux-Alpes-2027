@@ -11,3 +11,9 @@
 - I dati OSM non certificano aperture/chiusure e possono essere incompleti.
 - Il caricamento iniziale richiede rete e disponibilità dei server Overpass; cartografia base online.
 - Nessuno stato live è attribuito arbitrariamente ai singoli tracciati.
+
+### 2.0.3 — frecce direzionali (30 dicembre 2026)
+- Frecce per piste e impianti dal livello zoom 13.2, seguendo le convenzioni OSM sull’orientamento delle way.
+- Impianti con oneway=no indicati come bidirezionali.
+- Visibilità sincronizzata con i pulsanti piste e impianti.
+- Direzioni indicative, non verifica operativa né dato altimetrico puntuale.
